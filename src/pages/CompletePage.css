@@ -1,0 +1,115 @@
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.complete-page {
+  padding: var(--space-8) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.complete-page__hero {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+
+.complete-page__icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-subtle);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 50%;
+  color: var(--color-primary-light);
+  margin: 0 auto var(--space-6);
+}
+
+.complete-page__title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.complete-page__desc {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+/* Summary Card */
+.complete-page__summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  width: 100%;
+  max-width: 560px;
+  margin-bottom: var(--space-8);
+}
+
+.complete-page__summary-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.complete-page__chips {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+
+.complete-page__bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.complete-page__bar-segment {
+  height: 100%;
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.complete-page__bar-segment--success {
+  background: var(--color-success);
+}
+
+.complete-page__bar-segment--warning {
+  background: var(--color-warning);
+}
+
+.complete-page__bar-segment--error {
+  background: var(--color-error);
+}
+
+/* Actions */
+.complete-page__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .complete-page__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+  }
+  .complete-page__chips {
+    flex-direction: column;
+    align-items: center;
+  }
+}

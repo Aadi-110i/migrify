@@ -1,0 +1,41 @@
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.status-chip__icon {
+  font-size: 1.1rem;
+}
+
+.status-chip__count {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.status-chip__label {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.chip--success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.chip--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.chip--error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
