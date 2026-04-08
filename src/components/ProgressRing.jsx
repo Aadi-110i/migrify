@@ -9,7 +9,7 @@ export default function ProgressRing({ progress = 0, size = 220, strokeWidth = 8
   return (
     <div className="progress-ring" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        {/* Background track */}
+        {}
         <circle
           className="progress-ring__track"
           cx={size / 2}
@@ -17,7 +17,7 @@ export default function ProgressRing({ progress = 0, size = 220, strokeWidth = 8
           r={radius}
           strokeWidth={strokeWidth}
         />
-        {/* Progress arc */}
+        {}
         <motion.circle
           className="progress-ring__progress"
           cx={size / 2}

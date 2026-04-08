@@ -25,7 +25,7 @@ export default function ResolutionDrawer({ isOpen, onClose, migrationLogs }) {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
+          {}
           <motion.div
             className="drawer-overlay"
             initial={{ opacity: 0 }}
@@ -34,7 +34,7 @@ export default function ResolutionDrawer({ isOpen, onClose, migrationLogs }) {
             onClick={onClose}
           />
 
-          {/* Drawer */}
+          {}
           <motion.div
             className="resolution-drawer"
             initial={{ x: '100%' }}
@@ -87,7 +87,7 @@ export default function ResolutionDrawer({ isOpen, onClose, migrationLogs }) {
                       )}
                     </div>
 
-                    {/* Search Results */}
+                    {}
                     <AnimatePresence>
                       {isSearching && (
                         <motion.div

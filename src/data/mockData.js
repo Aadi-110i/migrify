@@ -1,4 +1,4 @@
-// Platform definitions
+
 export const platforms = [
   {
     id: 'spotify',
@@ -58,7 +58,6 @@ export const platforms = [
   },
 ];
 
-// Mock user handles
 export const mockHandles = {
   'spotify': '@melodylover',
   'youtube-music': '@vibecheck',
@@ -70,7 +69,6 @@ export const mockHandles = {
   'deezer': '@audiophile',
 };
 
-// Mock content library - each playlist has real streamable audio tracks
 export const mockLibrary = [
   {
     id: 1,
@@ -239,8 +237,6 @@ export const mockLibrary = [
   },
 ];
 
-
-// Mock migration items for the live terminal
 export const mockMigrationItems = [
   { name: 'Blinding Lights', artist: 'The Weeknd', status: 'success' },
   { name: 'Bohemian Rhapsody', artist: 'Queen', status: 'success' },
@@ -279,7 +275,6 @@ export const mockMigrationItems = [
   { name: 'Underground Sessions Vol. 3', artist: 'Various', status: 'failed', note: 'Not in destination catalog' },
 ];
 
-// Search results for resolution drawer
 export const mockSearchResults = {
   'Tokyo Drift Freestyle': [
     { id: 'r1', title: 'Tokyo Drift Freestyle (Explicit)', artist: 'Rich Brian', album: 'Amen', year: 2018 },

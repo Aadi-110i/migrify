@@ -190,6 +190,40 @@
   color: var(--color-error);
 }
 
+.connect-page__auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-success);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-full);
+}
+
+.connect-page__error {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  text-align: center;
+}
+
+.platform-card--unsupported {
+  opacity: 0.45;
+}
+
+.platform-card--unsupported:hover {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface);
+}
+
 .connect-page__footer {
   display: flex;
   justify-content: center;

@@ -40,7 +40,7 @@ export default function LibraryPage({ migratedLibrary, onPlayPlaylist }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {/* Header */}
+      {}
       <div className="library-header">
         <div className="library-header__left">
           <div className="library-header__icon">
@@ -59,7 +59,7 @@ export default function LibraryPage({ migratedLibrary, onPlayPlaylist }) {
         </div>
       </div>
 
-      {/* Playlists */}
+      {}
       <div className="library-playlists">
         {migratedLibrary.map((playlist, pi) => (
           <motion.div
@@ -69,7 +69,7 @@ export default function LibraryPage({ migratedLibrary, onPlayPlaylist }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: pi * 0.05, duration: 0.35 }}
           >
-            {/* Playlist Header */}
+            {}
             <div className="playlist-header">
               <img
                 src={playlist.thumbnail}
@@ -94,7 +94,7 @@ export default function LibraryPage({ migratedLibrary, onPlayPlaylist }) {
               </button>
             </div>
 
-            {/* Song List */}
+            {}
             <div className="playlist-songs">
               <div className="playlist-songs__header">
                 <span className="playlist-songs__col playlist-songs__col--num">#</span>

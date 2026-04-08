@@ -10,6 +10,7 @@ import SelectContentPage from './pages/SelectContentPage';
 import MigrationPage from './pages/MigrationPage';
 import CompletePage from './pages/CompletePage';
 import LibraryPage from './pages/LibraryPage';
+import { useAuth } from './context/AuthContext';
 import { mockLibrary } from './data/mockData';
 import './App.css';
 
@@ -21,12 +22,20 @@ const pageTransition = {
 };
 
 export default function App() {
-  const [step, setStep] = useState('landing');
+  const { user } = useAuth();
+  const [step, setStep] = useState(() => {
+    const hasPendingConnect = typeof window !== 'undefined' && sessionStorage.getItem('migrify_pending_connect_id');
+    const hasHashError = typeof window !== 'undefined' && window.location.hash.includes('error_description');
+    const hasSearchError = typeof window !== 'undefined' && window.location.search.includes('error_description');
+    
+    if (hasPendingConnect || hasHashError || hasSearchError) return 'connect';
+    return 'landing';
+  });
   const [platforms, setPlatforms] = useState({ source: null, destination: null });
   const [selectedItems, setSelectedItems] = useState([]);
   const [migrationLogs, setMigrationLogs] = useState([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // Library: accumulated migrated playlists
+  
   const [migratedLibrary, setMigratedLibrary] = useState([]);
   const [playerPlaylist, setPlayerPlaylist] = useState(null);
   const [playerStartIndex, setPlayerStartIndex] = useState(0);
@@ -43,7 +52,7 @@ export default function App() {
 
   const handleMigrationComplete = (logs) => {
     setMigrationLogs(logs);
-    // Save migrated playlists to library (merge, no duplicates)
+    
     const newPlaylists = mockLibrary.filter(item => selectedItems.includes(item.id));
     setMigratedLibrary(prev => {
       const existingIds = new Set(prev.map(p => p.id));
@@ -56,7 +65,6 @@ export default function App() {
   const handleCancel = () => setStep('select');
   const handleRetry = () => setStep('migrate');
 
-  // Called from LibraryPage to play a specific playlist
   const handlePlayPlaylist = (playlist, startIndex = 0) => {
     setPlayerPlaylist(playlist);
     setPlayerStartIndex(startIndex);
@@ -67,7 +75,7 @@ export default function App() {
 
   return (
     <div className="app">
-      {/* Header */}
+      {}
       {showHeader && (
         <header className="app__header">
           <div className="app-container app__header-inner">
@@ -93,7 +101,7 @@ export default function App() {
         </header>
       )}
 
-      {/* Main Content */}
+      {}
       <main className={`app__main ${step === 'landing' ? '' : 'app-container'}`}>
         <AnimatePresence mode="wait">
           {step === 'landing' && (
@@ -108,12 +116,18 @@ export default function App() {
           )}
           {step === 'select' && (
             <motion.div key="select" {...pageTransition}>
-              <SelectContentPage onNext={handleSelect} />
+              <SelectContentPage
+                sourcePlatform={platforms.source}
+                onNext={handleSelect}
+              />
             </motion.div>
           )}
           {step === 'migrate' && (
             <motion.div key="migrate" {...pageTransition}>
               <MigrationPage
+                sourcePlatform={platforms.source}
+                destinationPlatform={platforms.destination}
+                selectedItems={selectedItems}
                 onComplete={handleMigrationComplete}
                 onCancel={handleCancel}
               />
@@ -142,14 +156,14 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Resolution Drawer */}
+      {}
       <ResolutionDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         migrationLogs={migrationLogs}
       />
 
-      {/* In-App Music Player */}
+      {}
       <MusicPlayer
         selectedItemIds={selectedItems}
         overridePlaylist={playerPlaylist}

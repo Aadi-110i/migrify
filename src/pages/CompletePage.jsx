@@ -142,7 +142,7 @@ export default function CompletePage({ migrationLogs, destinationPlatform, onRet
         </p>
       </div>
 
-      {/* Summary Card */}
+      {}
       <motion.div
         className="complete-page__summary"
         initial={{ opacity: 0, y: 20 }}
@@ -156,7 +156,7 @@ export default function CompletePage({ migrationLogs, destinationPlatform, onRet
           <StatusChip status="failed" count={failedCount} />
         </div>
 
-        {/* Progress bar */}
+        {}
         <div className="complete-page__bar">
           <div className="complete-page__bar-segment complete-page__bar-segment--success" style={{ width: `${(successCount / total) * 100}%` }} />
           <div className="complete-page__bar-segment complete-page__bar-segment--warning" style={{ width: `${(partialCount / total) * 100}%` }} />
@@ -164,7 +164,7 @@ export default function CompletePage({ migrationLogs, destinationPlatform, onRet
         </div>
       </motion.div>
 
-      {/* Actions */}
+      {}
       <motion.div
         className="complete-page__actions"
         initial={{ opacity: 0, y: 20 }}

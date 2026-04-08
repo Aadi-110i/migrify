@@ -36,7 +36,7 @@ const itemVariants = {
 export default function LandingPage({ onNext }) {
   return (
     <div className="landing">
-      {/* Ambient background glow */}
+      {}
       <div className="landing__glow" />
 
       <motion.div
@@ -75,7 +75,7 @@ export default function LandingPage({ onNext }) {
         </motion.div>
       </motion.div>
 
-      {/* Platform Logos Marquee */}
+      {}
       <motion.div
         className="landing__platforms"
         initial={{ opacity: 0 }}
@@ -100,7 +100,7 @@ export default function LandingPage({ onNext }) {
         </div>
       </motion.div>
 
-      {/* Trust Section */}
+      {}
       <motion.div
         className="landing__trust"
         initial={{ opacity: 0, y: 30 }}

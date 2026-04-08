@@ -22,7 +22,7 @@ function formatTime(seconds) {
 }
 
 export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = null, overrideStartIndex = 0 }) {
-  // Determine playlist based on override, or selected items, or fallback
+  
   const baseQueue = overridePlaylist 
     ? overridePlaylist.songs 
     : mockLibrary
@@ -32,6 +32,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
   const playlist = baseQueue && baseQueue.length > 0 ? baseQueue : mockLibrary.flatMap(i => i.songs || []);
 
   const [isOpen, setIsOpen] = useState(false);
+  const [dockPosition, setDockPosition] = useState({ x: 0, y: 0 });
   const [isExpanded, setIsExpanded] = useState(false);
   const [showQueue, setShowQueue] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -54,11 +55,11 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
   const audioRef = useRef(null);
   const adTimerRef = useRef(null);
   const progressRef = useRef(null);
+  const isDragging = useRef(false);
   const AD_INTERVAL = 3;
 
   const currentSong = playlist[currentIndex] || null;
 
-  // React to overridePlaylist changes
   useEffect(() => {
     if (overridePlaylist) {
       setCurrentIndex(overrideStartIndex);
@@ -71,7 +72,6 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
     }
   }, [overridePlaylist, overrideStartIndex]);
 
-  // Init audio element
   useEffect(() => {
     if (!audioRef.current) {
       audioRef.current = new Audio();
@@ -100,14 +100,12 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
       audio.removeEventListener('error', () => setIsLoading(false));
       audio.pause();
     };
-  }, []); // Run only on mount
+  }, []); 
 
-  // Load song when index changes
   useEffect(() => {
     if (!audioRef.current || !currentSong || isAd) return;
     const audio = audioRef.current;
-    
-    // Only load if URL changed
+
     if (audio.src !== currentSong.audioUrl) {
       audio.src = currentSong.audioUrl;
       audio.load();
@@ -117,7 +115,6 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
     }
   }, [currentIndex, isAd, currentSong]);
 
-  // Update Media Session API
   useEffect(() => {
     if ('mediaSession' in navigator && currentSong && !isAd) {
       navigator.mediaSession.metadata = new window.MediaMetadata({
@@ -139,9 +136,8 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
       navigator.mediaSession.setActionHandler('previoustrack', prevSong);
       navigator.mediaSession.setActionHandler('nexttrack', nextSong);
     }
-  }, [currentSong, isAd]); // Depends on current song
+  }, [currentSong, isAd]); 
 
-  // Sync position with Media Session API
   useEffect(() => {
     if ('mediaSession' in navigator && currentSong && !isAd && duration > 0) {
       try {
@@ -151,13 +147,11 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
           position: currentTime
         });
       } catch (e) {
-        // Ignore error if not fully initialized
+        
       }
     }
   }, [currentTime, duration, currentSong, isAd]);
 
-
-  // Play/pause
   useEffect(() => {
     if (!audioRef.current || isAd || !currentSong) return;
     if (isPlaying) {
@@ -167,7 +161,6 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
     }
   }, [isPlaying, isAd]);
 
-  // Volume / mute
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = isMuted ? 0 : volume;
@@ -195,7 +188,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
         clearTimeout(skipTimer);
         setIsAd(false);
         setCurrentAd(null);
-        // Resume audio
+        
         if (audioRef.current && isPlaying) audioRef.current.play().catch(() => {});
       }
     }, 1000);
@@ -237,7 +230,6 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
     nextSong();
   }, [nextSong]);
 
-  // Keep handleSongEnd updated on audio element
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -287,17 +279,32 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
     setIsMuted(v === 0);
   };
 
-  // Docked Mini Bar when closed
   if (!isOpen) {
-    if (!currentSong) return null; // Safe fallback
+    if (!currentSong) return null; 
     return (
       <motion.div
         className="player-docked"
-        initial={{ y: 80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 80, opacity: 0 }}
+        drag
+        dragMomentum={false}
+        initial={{ x: dockPosition.x, y: dockPosition.y + 80, opacity: 0 }}
+        animate={{ x: dockPosition.x, y: dockPosition.y, opacity: 1 }}
+        exit={{ x: dockPosition.x, y: dockPosition.y + 80, opacity: 0 }}
+        onDragStart={() => { isDragging.current = true; }}
+        onDragEnd={(e, info) => {
+          setTimeout(() => { isDragging.current = false; }, 150);
+          setDockPosition({
+            x: dockPosition.x + info.offset.x,
+            y: dockPosition.y + info.offset.y
+          });
+        }}
         transition={{ type: 'spring', stiffness: 250, damping: 25 }}
-        onClick={openPlayer}
+        onClick={(e) => {
+          if (isDragging.current) {
+            e.stopPropagation();
+            return;
+          }
+          openPlayer();
+        }}
       >
           <div className="player-docked__left">
               <div className="player-docked__art">
@@ -334,7 +341,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
 
   return (
     <div className="music-player-host">
-      {/* Queue Panel */}
+      {}
       <AnimatePresence>
         {showQueue && (
           <motion.div
@@ -377,14 +384,14 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
         )}
       </AnimatePresence>
 
-      {/* Player Bar */}
+      {}
       <motion.div
         className="music-player"
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 250, damping: 25 }}
       >
-        {/* Ad overlay */}
+        {}
         <AnimatePresence>
           {isAd && currentAd && (
             <motion.div
@@ -420,7 +427,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
           )}
         </AnimatePresence>
 
-        {/* Expanded artwork */}
+        {}
         {isExpanded && !isAd && currentSong && (
           <div className="player-expanded">
             <img src={currentSong.thumb} alt={currentSong.title} className="player-expanded__art" />
@@ -428,7 +435,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
               <span className="player-expanded__title">{currentSong.title}</span>
               <span className="player-expanded__artist">{currentSong.artist}</span>
             </div>
-            {/* Volume row */}
+            {}
             <div className="player-volume">
               <button className="player-ctrl" onClick={() => setIsMuted(m => !m)}>
                 {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
@@ -446,9 +453,9 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
           </div>
         )}
 
-        {/* Main bar */}
+        {}
         <div className="player-bar">
-          {/* Song info */}
+          {}
           <div className="player-bar__left">
             {currentSong && (
               <div className={`player-bar__art-wrapper ${isLoading ? 'player-bar__art-wrapper--loading' : ''}`}>
@@ -469,7 +476,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
             </div>
           </div>
 
-          {/* Controls */}
+          {}
           <div className="player-bar__controls">
             <button
               className={`player-ctrl ${isShuffle ? 'player-ctrl--active' : ''}`}
@@ -496,7 +503,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
             </button>
           </div>
 
-          {/* Right side */}
+          {}
           <div className="player-bar__right">
             {!isAd && (
               <span className="player-bar__time">
@@ -515,7 +522,7 @@ export default function MusicPlayer({ selectedItemIds = [], overridePlaylist = n
           </div>
         </div>
 
-        {/* Progress bar */}
+        {}
         {!isAd && (
           <div className="player-progress" ref={progressRef} onClick={handleProgressClick}>
             <div className="player-progress__fill" style={{ width: `${progress}%` }} />
